@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, {{ session['username'] }}</h2>
+    <div class="nav-buttons">
+      <a href="/search"><button>Search Book</button></a>
+      <a href="/add_edit?mode=add"><button>Add Book</button></a>
+      <a href="/add_edit?mode=edit"><button>Edit Book</button></a>
+      <a href="/view_all"><button>View All Books</button></a>
+      <a href="/logout"><button>Logout</button></a>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('.nav-buttons button').forEach(btn => {
+      btn.addEventListener('mouseover', () => btn.style.opacity = '0.9');
+      btn.addEventListener('mouseout', () => btn.style.opacity = '1');
+    });
+  </script>
+</body>
+</html>

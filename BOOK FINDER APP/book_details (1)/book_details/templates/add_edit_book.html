@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ 'Add' if mode == 'add' else 'Edit' }} Book</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>{{ 'Add' if mode == 'add' else 'Edit' }} Book</h2>
+
+    <input type="text" id="isbn" placeholder="Enter ISBN">
+    <button type="button" onclick="searchBook()">Search</button>
+
+    <p id="source" style="text-align:center; font-style: italic; color: #007bff; margin-top: 10px; display: none;"></p>
+
+    <form id="bookForm">
+      <input type="hidden" id="imageBase64">
+
+      <h3>Book Information</h3>
+      <input type="text" id="title" placeholder="Title"><br>
+      <input type="text" id="authors" placeholder="Authors"><br>
+      <input type="text" id="publisher" placeholder="Publisher"><br>
+      <input type="text" id="published_date" placeholder="Published Date"><br>
+      <input type="text" id="categories" placeholder="Categories"><br>
+      <textarea id="description" placeholder="Description"></textarea><br>
+
+      <input type="text" id="page_count" placeholder="Page Count"><br>
+      <input type="text" id="language" placeholder="Language"><br>
+      <input type="text" id="kind" placeholder="Kind"><br>
+      <input type="text" id="industry_identifiers" placeholder="Industry Identifiers"><br>
+
+      <h3 style="margin-top: 20px;">Library Book Storage</h3>
+      <input type="text" id="rack" placeholder="Rack Number"><br>
+      <input type="text" id="book_number" placeholder="Book Number"><br>
+      <input type="text" id="department" placeholder="Department"><br>
+
+      <button type="button" onclick="saveBook()">{{ 'Add' if mode == 'add' else 'Update' }}</button>
+    </form>
+
+    <a href="/view_all"><button>View All Books</button></a>
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>

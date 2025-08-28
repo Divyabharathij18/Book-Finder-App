@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View All Books</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>All Books</h2>
+
+    <div class="search-controls">
+      <select id="filterType" class="filter-select">
+        <option value="title">Title</option>
+        <option value="authors">Author</option>
+        <option value="categories">Category</option>
+        <option value="publisher">Publisher</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Enter search term">
+      <button onclick="filterBooks()">Search</button>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>image</th>
+            <th>Title</th>
+            <th>Authors</th>
+            <th>Publisher</th>
+            <th>Language</th>
+            <th>Categories</th>
+          </tr>
+        </thead>
+        <tbody id="bookTable">
+          {% for book in books %}
+          <tr>
+            <td data-label="Cover">
+              {% if book.image %}
+                <img src="data:image/jpeg;base64,{{ book.image }}" alt="Book Cover" class="book-cover" />
+              {% else %}
+                <div class="no-cover">No Image</div>
+              {% endif %}
+            </td>
+            <td data-label="Title">{{ book.title }}</td>
+            <td data-label="Authors">{{ book.authors }}</td>
+            <td data-label="Publisher">{{ book.publisher }}</td>
+            <td data-label="Language">{{ book.language }}</td>
+            <td data-label="Categories">{{ book.categories }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
